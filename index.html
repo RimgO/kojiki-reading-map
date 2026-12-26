@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古事記 読み解き図解</title>
+<meta name="claude:search" content="古事記の全体像を図でたどる読解ガイド。上巻・中巻・下巻を50の段に分け、巻・時代・舞台・主役の流れと、日本書紀や風土記など他の書物との関係をサンキー図で示す。図や場所をクリックすると該当する段のあらすじと現代語訳へのリンクに絞り込める。藍色の紙面に明朝体の見出し。Kojiki visual reading guide, Sankey diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* layout idea: 藍染めの紙面。上から「全体→流れ→場所→系譜→他書→段ごとの本文案内」と粗から細へ降りる一本道 */
+:root{--bg:#eef1f5;--panel:#fbfcfd;--ink:#16233a;--sub:#55627a;--line:#cdd5e0;--accent:#b8860b;
+--v1:#2f5d9e;--v2:#b5483c;--v3:#3f7d5a;--disp:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1622;--panel:#17202f;--ink:#e6ebf3;--sub:#9aa7bd;--line:#2c394d;--accent:#e0b64a;--v1:#6f9ee0;--v2:#e58375;--v3:#74b892}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1622;--panel:#17202f;--ink:#e6ebf3;--sub:#9aa7bd;--line:#2c394d;--accent:#e0b64a;--v1:#6f9ee0;--v2:#e58375;--v3:#74b892}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75}
+main{max-width:1080px;margin:0 auto;padding:0 20px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.35}
+h2{font-size:26px;border-left:5px solid var(--accent);padding-left:12px}
+p{margin:0;max-width:40em}
+a{color:var(--v1)}
+section{display:flex;flex-direction:column;gap:16px}
+.note{color:var(--sub);font-size:13px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header{padding:44px 0 0;display:flex;flex-direction:column;gap:18px}
+header h1{font-size:clamp(34px,6vw,54px);letter-spacing:.06em}
+header h1 small{display:block;font-size:15px;font-family:var(--body);color:var(--sub);letter-spacing:.02em;font-weight:500}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--panel);padding:12px 14px}
+.facts b{display:block;font-family:var(--disp);font-size:20px}
+.facts span{font-size:13px;color:var(--sub)}
+</style>
+<header>
+<h1><small>全文を読む前に、地図を持つ</small>古事記 読み解き図解</h1>
+<p>古事記は神々の誕生から推古天皇までを、上・中・下の三巻で語ります。このページでは全体を50の段に分け、どの巻が、いつ、どこで、誰の話なのかを図にしました。図をクリックすると該当する段に絞り込まれ、そこから現代語訳の本文へ進めます。</p>
+<div class="facts">
+<div><b>712年</b><span>和銅5年1月28日、太安万侶が元明天皇に献上</span></div>
+<div><b>三巻</b><span>上巻は神々、中巻は神武〜応神、下巻は仁徳〜推古</span></div>
+<div><b>天皇33代</b><span>物語があるのは主に23代顕宗まで。以後は系譜のみ</span></div>
+<div><b>50段</b><span>このページ独自の区切り。図の太さはこの段数</span></div>
+</div>
+</header>
+
+<style>
+.vols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.vol{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.vol h3{font-size:21px;color:var(--c)}
+.vol ol{margin:0;padding-left:1.3em;font-size:14px}
+</style>
+<section>
+<h2>三巻の見取り図</h2>
+<p>巻が進むにつれて、主役は神から英雄へ、英雄から人間くさい天皇へ移ります。章の名前は現代語訳サイトの区切りに合わせ、各章へリンクしています。</p>
+<div class="vols" id="vols"></div>
+</section>
+
+<style>
+.sk{background:var(--panel);border:1px solid var(--line);padding:10px;overflow-x:auto}
+.sk svg{display:block;min-width:820px;width:100%;height:auto}
+.sk text{font-family:var(--body);font-size:12.5px;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
+.sk .ct{font-size:12px;font-weight:700;fill:var(--sub);stroke:none}
+.sk .lk{opacity:.42;transition:opacity .15s}
+.sk.hov .lk{opacity:.08}.sk.hov .lk.on{opacity:.75}
+.sk .nd{cursor:pointer}.sk .nd rect{fill:var(--ink)}
+.sk .nd:hover text,.sk .nd.sel text{fill:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+</style>
+<section>
+<h2>物語の流れ 巻 → 時代 → 舞台 → 主役</h2>
+<p>帯1本が1段です。上巻は高天原・出雲・日向を行き来し、中巻で大和に腰をすえ、下巻は難波と大和の宮廷劇になります。項目を押すと下の「段ごとの案内」が絞り込まれます。</p>
+<div class="legend"><span><i style="background:var(--v1)"></i>上巻</span><span><i style="background:var(--v2)"></i>中巻</span><span><i style="background:var(--v3)"></i>下巻</span></div>
+<div class="sk" id="sk1"></div>
+<p class="note">古事記の本文は年を書きません。時代区分はこのページでの整理です。</p>
+</section>
+
+<style>
+.world{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
+.band{background:var(--panel);padding:12px 14px;display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start}
+.band h3{font-size:17px}.band h3 span{display:block;font:400 12px var(--body);color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13.5px}
+.chip b{color:var(--accent);margin-left:5px}
+.chip:hover,.chip.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+@media (max-width:560px){.band{grid-template-columns:1fr}}
+</style>
+<section>
+<h2>舞台 三層の世界</h2>
+<p>古事記の世界は縦に三層です。神々の住む天、人の住む地上、死者や海神の住む異界。地上では出雲から日向、大和へと中心が移ります。数字はその場所が主な舞台になる段数です。</p>
+<div class="world">
+<div class="band"><h3>天<span>高天原</span></h3><div class="chips" id="w1"></div></div>
+<div class="band"><h3>地上<span>葦原中国</span></h3><div class="chips" id="w2"></div></div>
+<div class="band"><h3>異界と海の外<span>黄泉・根の国・海神の宮・常世・朝鮮半島</span></h3><div class="chips" id="w3"></div></div>
+</div>
+</section>
+
+<style>
+.spine{display:flex;flex-wrap:wrap;gap:6px 0;align-items:stretch;background:var(--panel);border:1px solid var(--line);padding:14px}
+.sp{border:1px solid var(--line);border-left:4px solid var(--c);padding:4px 10px;font-size:13.5px;margin-right:22px;position:relative;background:var(--bg)}
+.sp small{display:block;color:var(--sub);font-size:11.5px;line-height:1.4}
+.sp:not(.end)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--sub)}
+.emps{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:4px}
+.emp{border:1px solid var(--line);padding:3px 2px;text-align:center;font-size:12.5px;background:var(--panel);border-bottom:4px solid var(--c);line-height:1.35}
+.emp.st{background:color-mix(in srgb,var(--c) 16%,var(--panel));font-weight:700}
+.emp span{display:block;font-size:10.5px;color:var(--sub);font-weight:400;font-variant-numeric:tabular-nums}
+.rank{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.rank div{background:var(--panel);border:1px solid var(--line);padding:12px 14px;font-size:14px}
+.rank h3{font-size:16px;margin-bottom:4px}.rank em{font-style:normal;color:var(--accent);font-weight:700;margin-right:6px}
+</style>
+<section>
+<h2>系譜の背骨と、偉い順</h2>
+<p>古事記の骨組みは一本の血筋です。天照大御神の子孫が地上に降り、その子孫が天皇になる。枝葉の話が増えても、この線に戻れば迷いません。</p>
+<div class="spine" id="spine"></div>
+<p class="note">須佐之男命の六世の孫が大国主神。地上を作り上げた大国主が、天照大御神の子孫に国を譲る。二つの血筋はここで交わります。</p>
+<h3>歴代天皇33代 <span class="note">色つきは物語のある代、白は系譜が中心の代</span></h3>
+<div class="emps" id="emps"></div>
+<h3>物語の中の序列</h3>
+<div class="rank">
+<div><h3><em>一</em>別天津神</h3>天之御中主神、高御産巣日神、神産巣日神など最初に現れる五柱。姿を見せず、世界の奥に控える。</div>
+<div><h3><em>二</em>天照大御神と高木神</h3>高天原の司令塔。国譲りも天孫降臨も、この二柱の命令で動く。高木神は高御産巣日神の別名。</div>
+<div><h3><em>三</em>天孫と天皇</h3>邇邇芸命から神武天皇へ。三種の神器を受け継ぎ、地上を治める資格を持つ血筋。</div>
+<div><h3><em>四</em>大国主神と国つ神</h3>地上の王。国を譲る代わりに、壮大な宮殿(出雲大社の起こり)を得る。</div>
+<div><h3><em>五</em>臣下の祖神たち</h3>天児屋命は中臣氏、布刀玉命は忌部氏の祖。建内宿禰は多くの豪族の祖。氏族の格づけも古事記の役目。</div>
+</div>
+<h3>古事記を作らせた人、作った人</h3>
+<div class="rank">
+<div><h3>天武天皇</h3>諸家に伝わる帝紀と旧辞に誤りが多いと考え、正しい内容を定めるよう命じた。</div>
+<div><h3>稗田阿礼</h3>当時28歳の舎人。天武天皇の命で帝紀と旧辞を誦み習った。</div>
+<div><h3>元明天皇</h3>和銅4年9月18日、阿礼が誦む内容を書き記すよう太安万侶に命じた。</div>
+<div><h3>太安万侶</h3>漢字の音と訓を混ぜて日本語を書く方法を工夫し、約4か月で三巻にまとめた。</div>
+</div>
+</section>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;background:var(--panel);font-size:14px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.cmp th{font-family:var(--disp);white-space:nowrap}
+.tw{overflow-x:auto}
+</style>
+<section>
+<h2>他の書物との関係</h2>
+<p>同じ話が日本書紀ではどう書かれているか、地方の風土記はどう語るか。比べると古事記の個性が見えます。帯1本は「ある段と、ある書物のつながり」1件です。出雲の大国主神の物語は古事記にだけ厚く、下巻の終わりは日本書紀だけが詳しいことが読み取れます。</p>
+<div class="legend"><span><i style="background:var(--v1)"></i>上巻</span><span><i style="background:var(--v2)"></i>中巻</span><span><i style="background:var(--v3)"></i>下巻</span></div>
+<div class="sk" id="sk2"></div>
+<p class="note">関係の分類はこのページでの整理で、通説にもとづく目安です。各段のカードに根拠を一言ずつ書いています。</p>
+<div class="tw"><table class="cmp">
+<tr><th></th><th>古事記</th><th>日本書紀</th></tr>
+<tr><th>成立</th><td>712年、元明天皇の代</td><td>720年、元正天皇の代</td></tr>
+<tr><th>まとめた人</th><td>稗田阿礼が誦み習い、太安万侶が書き記す</td><td>舎人親王ら</td></tr>
+<tr><th>できるまで</th><td>天武天皇が阿礼に誦み習わせる。開始の年は書かれていない。711年に筆録を命じ、翌年完成</td><td>681年に天武天皇が川島皇子らに帝紀と上古の諸事を定めさせた記事がある。持統朝にも氏族の記録を集め、約40年がかり</td></tr>
+<tr><th>分量と範囲</th><td>3巻。推古天皇まで</td><td>30巻。持統天皇まで</td></tr>
+<tr><th>文体</th><td>日本語の語りを残す変体漢文。歌は一字一音</td><td>正格の漢文。年月日を追う編年体</td></tr>
+<tr><th>語り方</th><td>一本の物語にまとめる</td><td>本文のあとに「一書に曰く」と異伝を並べる</td></tr>
+<tr><th>材料</th><td>帝紀と旧辞</td><td>帝紀・旧辞に加え、朝廷の記録、個人の手記、中国や朝鮮半島の史料</td></tr>
+<tr><th>力点</th><td>神話と出雲。上巻が全体の3分の1</td><td>神代は30巻中2巻。外交と政治の記録が厚い</td></tr>
+</table></div>
+<h3>同じ話の読み比べ 三つの例</h3>
+<div class="rank">
+<div><h3>水蛭子</h3><b>古事記</b> 二神の最初の子。結婚の手順を誤ったため子の数に入れず、葦の船で流す。<br><b>日本書紀</b> 伝えが複数ある。古事記に近いものも、日の神と月の神のあとに生まれるものもある。</div>
+<div><h3>天照大御神の誕生</h3><b>古事記</b> 黄泉から戻った伊邪那岐が禊をし、左目を洗うと生まれる。<br><b>日本書紀</b> 本文では二神が生む。一書には、伊弉諾尊が白銅鏡を手にすると現れる伝えも、禊で生まれる伝えもある。</div>
+<div><h3>倭建命と父</h3><b>古事記</b> 父の景行天皇は息子を恐れて遠ざける。息子は叔母に嘆き、故郷に帰れず死ぬ。父が弔いに来る場面はない。<br><b>日本書紀</b> 父は息子の手柄をたたえて愛する。死を聞くと昼も夜も泣き、のちに自ら東国を巡る。</div>
+</div>
+<p>どちらかが正しく、どちらかが誤りという話ではありません。各地の氏族に多くの伝えがあり、どれを選び、どう並べ、別の伝えをどこまで残すかで物語が変わります。古事記は一本の物語に仕立て、日本書紀は本文のわきに別の伝えを残しました。書紀の本文が古事記と違っていても、一書に古事記とよく似た話が見つかることがあります。「古事記は国内向け、日本書紀は海外向け」というよく聞く説明は、単純すぎるという見方があります。</p>
+<p class="note">この読み比べと成立の経緯は、古事記FUN!!の記事 <a href="https://kojiki.co/fun/contents/about2/">古事記と日本書紀の違い</a>(小野寺優)を参考に、このページの言葉でまとめました。</p>
+</section>
+
+<style>
+#fbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
+#fbar button{border:1px solid var(--accent);background:transparent;border-radius:4px;padding:2px 10px;font-size:13px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.ep{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c);padding:12px 14px;display:flex;flex-direction:column;gap:7px}
+.ep h3{font-size:17px}.ep h3 span{font:500 12px var(--body);color:var(--c);margin-right:8px;font-variant-numeric:tabular-nums}
+.ep p{font-size:14px;line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:5px;font-size:12px}
+.tags button{border:1px solid var(--line);background:var(--bg);border-radius:3px;padding:0 7px;line-height:1.7}
+.tags button:hover{border-color:var(--accent)}
+.ep dl{margin:0;font-size:13px;color:var(--sub);display:grid;gap:3px}
+.ep dt{display:inline;color:var(--ink);font-weight:500}.ep dd{display:inline;margin:0}
+.ep .go{font-size:13px;margin-top:auto}
+</style>
+<section id="list">
+<h2>段ごとの案内</h2>
+<div id="fbar"><span id="fmsg"></span><button id="fclr" type="button" hidden>絞り込みを解除</button></div>
+<div class="eps" id="eps"></div>
+</section>
+
+<section>
+<h2>読みやすくなる五つのコツ</h2>
+<div class="rank">
+<div><h3><em>1</em>名前は意味で読む</h3>神の名は長いが、ほぼ説明文。木花之佐久夜毘売は「木の花が咲くような姫」。毘古は男、毘売は女。</div>
+<div><h3><em>2</em>系譜は飛ばしてよい</h3>誰が誰を生んだかの列挙は、豪族の祖先を示す名簿。初読では物語の段だけを追えば筋は通る。</div>
+<div><h3><em>3</em>歌は感情の山場</h3>約110首の歌謡が入る。倭建命の望郷の歌、軽太子の恋の歌など、人物の心が一番出る場所。</div>
+<div><h3><em>4</em>型の繰り返しに気づく</h3>兄弟の争いで弟が勝つ。異界の女性と結ばれ、正体を見て別れる。同じ型が何度も現れる。</div>
+<div><h3><em>5</em>日本書紀と比べる</h3>まず古事記で大きな流れをつかみ、そのあと書紀で別の伝えを読み比べる順が入りやすい。違いから、古事記が何を語りたかったかが見える。</div>
+</div>
+<p class="note">本文の入口は <a href="https://kodainippon.com/%E5%8F%A4%E4%BA%8B%E8%A8%98%E3%83%BB%E7%8F%BE%E4%BB%A3%E8%AA%9E%E8%A8%B3/">古代日本まとめ「古事記・現代語訳」</a>。あらすじと他書との比較はこのページ独自の要約で、訳文の引用ではありません。</p>
+</section>
+<footer class="note" style="border-top:1px solid var(--line);padding-top:14px">Created by RinK</footer>
+</main>
+
+<script>
+const B='https://kodainippon.com/';
+const CH=[
+['上','序文','2019/08/20/古事記・現代語訳「上巻：序文」/'],
+['上','天地の初め','2019/08/21/古事記・現代語訳「上巻」/'],
+['上','天照大御神と須佐之男命','2019/08/21/古事記・現代語訳「上巻」天照大御神と須佐之男/'],
+['上','大国主神','2019/08/21/古事記・現代語訳「上巻」大国主神/'],
+['上','葦原中国の平定','2019/08/21/古事記・現代語訳「上巻」葦原中国の平定/'],
+['上','天孫降臨','2019/08/21/古事記・現代語訳「上巻」天孫降臨/'],
+['上','火遠理命','2019/08/21/古事記・現代語訳「上巻」火遠理命/'],
+['中','神武天皇','2019/08/22/古事記・現代語訳「中巻」神武天皇/'],
+['中','綏靖天皇〜開化天皇','2019/08/22/古事記・現代語訳「中巻」綏靖天皇・安寧天皇・/'],
+['中','崇神天皇','2019/08/25/古事記・現代語訳「中巻」崇神天皇/'],
+['中','垂仁天皇','2019/08/25/古事記・現代語訳「中巻」垂仁天皇/'],
+['中','景行天皇・成務天皇','2019/08/27/古事記・現代語訳「中巻」景行天皇/'],
+['中','仲哀天皇(神功皇后)','2019/08/28/古事記・現代語訳「中巻」仲哀天皇/'],
+['中','応神天皇','2019/08/31/古事記・現代語訳「中巻」応神天皇/'],
+['下','仁徳天皇','2019/08/31/古事記・現代語訳「下巻」仁徳天皇/'],
+['下','履中・反正・允恭・安康天皇','2019/09/01/古事記・現代語訳「下巻」履中天皇-反正天皇-允恭/'],
+['下','雄略天皇','2019/09/01/古事記・現代語訳「下巻」雄略天皇/'],
+['下','清寧天皇〜推古天皇','2019/09/01/古事記・現代語訳「下巻」清寧天皇%E3%80%80顕宗天皇%E3%80%80/']];
+const VOL={'上':'上巻','中':'中巻','下':'下巻'},VC={'上巻':'var(--v1)','中巻':'var(--v2)','下巻':'var(--v3)'};
+const ERA=['序文(成立の事情)','天地のはじまり','高天原と出雲の神々','国譲りと日向三代','建国(神武〜開化)','王権の拡大(崇神〜応神)','宮廷の人間劇(仁徳〜雄略)','系譜の時代(清寧〜推古)'];
+const PL={ta:'高天原',so:'創世の海と島々',ik:'異界(黄泉・根の国・海神の宮・常世)',iz:'出雲・因幡',hy:'日向・筑紫',ym:'大和',km:'熊野・吉野',nn:'難波・河内',st:'瀬戸内・西国',kn:'畿内周辺(山城・近江・伊勢)',az:'東国',kr:'朝鮮半島・渡来',hr:'播磨'};
+const PORD=['ta','so','ik','iz','hy','st','km','ym','kn','az','kr','nn','hr'].map(k=>PL[k]);
+const LEAD=['太安万侶(編者)','伊邪那岐・伊邪那美','天照大御神・高木神','須佐之男命','大国主神','邇邇芸命','火遠理命(山幸彦)','神武天皇','歴代天皇(系譜中心)','崇神・垂仁天皇','倭建命','神功皇后・応神天皇','仁徳天皇','履中〜安康の皇族','雄略天皇','顕宗・仁賢(オケ・ヲケ)'];
+const NS='日本書紀',FD='風土記',MY='万葉集',KG='古語拾遺',KJ='先代旧事本紀',TK='帝紀・旧辞',GS='中国史書・金石文';
+const RT={p:'ほぼ同じ話がある',d:'内容が食い違う',i:'相手では異伝あつかい',o:'古事記にだけある',x:'相手だけが詳しい',l:'地方側の別の語り',q:'後の書物が引用・題材に',s:'古事記のもとになった',g:'外の史料と対応する'};
+const RORD=['s','p','i','d','o','x','l','q','g'].map(k=>RT[k]);
+const BORD=[TK,NS,FD,KG,KJ,MY,GS];
+// [章, 時代, 舞台, 主役, 題, 細かい場所, 登場人物, あらすじ, [[書物,関係,一言]]]
+const E=[
+[0,0,'ym',0,'序文','平城京','太安万侶、稗田阿礼、天武天皇、元明天皇','太安万侶が成立の事情を述べる。天武天皇が稗田阿礼に誦み習わせた内容を、元明天皇の命で書き記した。漢字で日本語を書く苦労も語る。',[[TK,'s','序文が原資料として名を挙げる。現存しない']]],
+[1,1,'ta',1,'天地開闢と神世七代','高天原','天之御中主神、高御産巣日神、神産巣日神、国之常立神','天と地が分かれ、高天原に最初の神々が現れる。姿を隠す独り神が続いたのち、男女一対の神が生まれ、最後が伊邪那岐と伊邪那美。',[[NS,'d','書紀本文の最初の神は国常立尊。天之御中主神は一書に出るだけ'],[KJ,'q','平安初期の成立とされ、記紀の文を取り込む']]],
+[1,1,'so',1,'国産み','淤能碁呂島、大八島','伊邪那岐命、伊邪那美命、水蛭子','二神が矛で海をかき回して島を作り、結婚する。女神が先に声をかけたため最初の子は不完全で、やり直して淡路・四国・九州・本州などを生む。',[[NS,'p','島の順序や数が少し違う。水蛭子がいつ生まれるかは書紀の伝えごとに違う']]],
+[1,1,'so',1,'神産みと伊邪那美の死','大八島、出雲と伯耆の境の比婆山','伊邪那美命、火之迦具土神','海・風・山・野の神を次々に生む。火の神を生んだ伊邪那美は焼かれて死に、伊邪那岐は火の神を斬る。',[[NS,'i','書紀本文では伊弉冉尊は死なない。死ぬのは一書の伝え']]],
+[1,1,'ik','1','黄泉の国','黄泉国、黄泉比良坂','伊邪那岐命、伊邪那美命、黄泉醜女','亡き妻を迎えに行くが、見るなと言われた姿を見てしまう。追われて桃を投げ、大岩で道をふさぐ。夫婦は別れ、人の生と死の数が定まる。',[[NS,'i','書紀本文になく、一書にある'],[FD,'l','出雲国風土記に黄泉の坂・黄泉の穴と呼ぶ場所の記事']]],
+[1,1,'hy',1,'禊と三貴子の誕生','筑紫の日向の阿波岐原','伊邪那岐命、天照大御神、月読命、須佐之男命','穢れを川で洗い落とすと多くの神が生まれ、最後に左目から天照大御神、右目から月読命、鼻から須佐之男命が生まれる。',[[NS,'d','書紀本文では二神が一緒に日の神たちを生む。一書には鏡から現れる伝えも、禊の伝えもある']]],
+[2,2,'ta',3,'須佐之男の追放と誓約','高天原、天の安の河','須佐之男命、天照大御神','母の国へ行きたいと泣き続けて追放された須佐之男が、姉に別れを告げに昇る。疑う姉と、子を生んで潔白を占う。',[[NS,'p','生まれた子がどちらの子かの説明が違う']]],
+[2,2,'ta',2,'天の岩戸','高天原、天の岩屋','天照大御神、思金神、天宇受売命、天手力男神','弟の乱暴に怒った天照大御神が岩屋にこもり、世界が闇になる。神々は祭りを開き、踊りと笑いで誘い出す。',[[NS,'p','ほぼ同じ筋'],[KG,'p','忌部氏の祖の布刀玉命の働きを強調する']]],
+[2,2,'ta',3,'五穀の起源','高天原を出る道中','須佐之男命、大気都比売神','食物の女神が体から食べ物を出すのを見て、須佐之男は汚いと怒って殺す。その体から蚕と五穀が生まれる。',[[NS,'d','書紀の一書では月夜見尊が保食神を殺す']]],
+[2,2,'iz',3,'八俣の大蛇退治','出雲の肥の河上、須賀','須佐之男命、櫛名田比売、足名椎','出雲に降りた須佐之男が、娘を食う大蛇を酒で酔わせて斬る。尾から草薙の剣が出る。姫と結ばれ、須賀に宮を建てて歌を詠む。',[[NS,'p','ほぼ同じ筋'],[FD,'o','出雲国風土記には大蛇退治が出てこない']]],
+[3,2,'iz',4,'因幡の白兎','因幡の気多の岬','大穴牟遅神(大国主)、八十神、八上比売','兄たちの荷物持ちだった大穴牟遅が、皮をはがれた兎を助ける。兎は、姫はあなたを選ぶと予言する。',[[NS,'o','書紀には出てこない']]],
+[3,2,'iz',4,'八十神の迫害','伯耆の手間山、木国','大穴牟遅神、八十神、母神','ねたんだ兄たちに二度殺され、母神の助けで二度生き返る。木の国へ逃げ、さらに根の国へ向かう。',[[NS,'o','書紀には出てこない']]],
+[3,2,'ik',4,'根の国訪問','根之堅州国','大穴牟遅神、須勢理毘売、須佐之男命','須佐之男の娘と恋に落ち、蛇の部屋や野火の試練を妻の助けで切り抜ける。太刀と弓と琴を奪って逃げ、大国主の名を与えられる。',[[NS,'o','書紀には出てこない']]],
+[3,2,'iz',4,'妻問いと国作り','出雲、高志、美保の岬','大国主神、沼河比売、少名毘古那神、大物主神','各地の姫に歌で求婚し、正妻の嫉妬を歌でなだめる。小さな神の少名毘古那と国を作り、最後は御諸山(三輪山)の神を祭る。',[[NS,'i','少彦名命との国作りは一書にある。求婚の歌は古事記だけ'],[FD,'l','出雲国風土記は「天の下造らしし大神」として各地に登場させる']]],
+[4,3,'iz',2,'使者たちの失敗','高天原から出雲へ','天照大御神、高木神、天菩比神、天若日子','地上を子孫に治めさせようと使者を送るが、一人目は大国主になびき、二人目は地上で結婚して戻らず、返し矢に当たって死ぬ。',[[NS,'p','書紀本文で命令するのは高皇産霊尊']]],
+[4,3,'iz',4,'国譲り','出雲の伊那佐の小浜、諏訪','建御雷神、大国主神、事代主神、建御名方神','建御雷が剣の先に座って談判する。事代主は承知し、力比べを挑んだ建御名方は諏訪まで逃げて降参。大国主は宮殿と引き換えに国を譲る。',[[NS,'d','建御名方神は書紀に出ない。書紀では経津主神が主役格'],[FD,'d','出雲国風土記では大穴持命が「出雲だけは自分が守る」と語る']]],
+[5,3,'hy',5,'天孫降臨','筑紫の日向の高千穂','邇邇芸命、猿田毘古神、天宇受売命、五伴緒','天照大御神の孫の邇邇芸が、鏡・玉・剣とお供の神々を連れて高千穂の峰に降りる。道案内は猿田毘古。',[[NS,'p','本文の司令は高皇産霊尊。神器やお供は一書に詳しい'],[KG,'p','忌部氏の立場から語り直す']]],
+[5,3,'hy',5,'木花之佐久夜毘売','笠沙の岬','邇邇芸命、木花之佐久夜毘売、石長比売','美しい妹だけをめとり、岩のように長命な姉を返したため、天皇の命は花のように限りあるものになる。妻は火の中で三人の子を生む。',[[NS,'p','ほぼ同じ筋']]],
+[6,3,'ik',6,'海幸彦と山幸彦','海神の宮','火遠理命(山幸彦)、火照命(海幸彦)、豊玉毘売','兄の釣り針をなくした山幸彦が海神の宮へ行き、海神の娘と結ばれる。針と潮を操る玉を得て戻り、兄を従わせる。隼人が朝廷に仕える由来。',[[NS,'p','本文と四つの一書がある']]],
+[6,3,'hy',6,'豊玉毘売の出産','日向の海辺','火遠理命、豊玉毘売、鵜葺草葺不合命、玉依毘売','見るなと言われた出産をのぞくと、妻は大きなワニの姿だった。妻は恥じて海へ帰る。生まれた子が叔母の玉依毘売と結ばれ、神武天皇が生まれる。',[[NS,'p','書紀本文では妻の正体は龍']]],
+[7,4,'st',7,'神武東征','日向から宇佐、安芸、吉備、浪速へ','神倭伊波礼毘古命(神武)、五瀬命、那賀須泥毘古','天下を治める地を求めて兄と東へ向かう。河内で迎え撃たれて兄が深手を負い、日の神の子は日を背にして戦うべきだと南へ回る。',[[NS,'p','書紀は年月日つきで詳しい']]],
+[7,4,'km',7,'熊野から大和へ','熊野、吉野、宇陀、忍坂、橿原','神武天皇、高倉下、八咫烏、兄宇迦斯・弟宇迦斯、邇芸速日命','熊野で神の毒気に倒れるが、天から降された剣で目覚める。八咫烏の案内で山を越え、歌で兵を励まして土地の勢力を討ち、橿原で即位する。',[[NS,'p','金色のトビが弓に止まる話は書紀だけ'],[KJ,'l','邇芸速日命を物部氏の祖として大きく扱う']]],
+[7,4,'ym',7,'皇后選びと当芸志美美の反逆','大和の高佐士野、狭井河','神武天皇、伊須気余理比売、当芸志美美命、神沼河耳命','三輪の神の娘を皇后に迎える。天皇の死後、腹違いの兄が弟たちを殺そうとするが、母の歌で危機を知った末弟が討ち、綏靖天皇になる。',[[NS,'p','書紀では綏靖天皇の巻に入る']]],
+[8,4,'ym',8,'綏靖天皇から開化天皇まで','葛城、軽など大和の各地','第2代〜第9代天皇','宮の場所、后と子、享年、陵だけを記す八代。物語がなく、欠史八代と呼ばれる。',[[NS,'p','書紀も系譜が中心'],[TK,'s','帝紀の姿を最もよく残す部分とされる']]],
+[9,5,'ym',9,'疫病と三輪山の神','大和の水垣宮、三輪山','崇神天皇、意富多多泥古、大物主神','疫病がはやり、夢のお告げで大物主の子孫を探して祭らせると収まる。夜ごと通う男の衣に糸をつけてたどると三輪山に着いた、という由来話つき。',[[NS,'p','書紀は箸墓の由来として別の姫の話を載せる']]],
+[9,5,'ym',9,'将軍の派遣と建波邇安の反乱','高志、東方、丹波、山城','崇神天皇、大毘古命、建波邇安王','北陸・東国・丹波へ将軍を送る。少女の不思議な歌で叔父の反乱を知り、討つ。初めて国を治めた天皇とたたえられる。',[[NS,'p','書紀は吉備津彦を加えた四道将軍']]],
+[10,5,'ym',9,'沙本毘古の反乱と沙本毘売','大和の師木、稲城','垂仁天皇、沙本毘売、沙本毘古王','兄に夫の暗殺を頼まれた皇后が、夫を刺せずに打ち明ける。兄の砦に入った皇后は、炎の中で生んだ子を天皇に渡して兄と死ぬ。',[[NS,'p','ほぼ同じ筋']]],
+[10,5,'iz',9,'もの言わぬ皇子と出雲の神','大和から出雲へ','本牟智和気王、垂仁天皇','成人しても話せない皇子が、白鳥を見て初めて声を出す。原因は出雲の神の祟りとわかり、参拝すると話せるようになる。',[[NS,'p','書紀は白鳥の話までで、出雲の祟りは古事記が詳しい'],[FD,'l','出雲国風土記に、話せない御子神の似た話']]],
+[10,5,'ik',9,'多遅摩毛理と常世の国','常世国','多遅摩毛理、垂仁天皇','不老不死の木の実を求めて常世の国へ渡る。持ち帰ったとき天皇はすでに亡く、陵の前で泣き叫んで死ぬ。実は今の橘という。',[[NS,'p','ほぼ同じ筋'],[MY,'q','大伴家持が橘の歌でこの伝説を詠む']]],
+[11,5,'hy',10,'倭建命の西征','熊曾、出雲','小碓命(倭建命)、熊曾建、出雲建','兄を手荒く殺して父の景行天皇に恐れられ、西の熊曾討伐へ送られる。少女の姿で宴に入って討ち、倭建の名を贈られる。帰りに出雲建もだまし討つ。',[[NS,'d','書紀に兄殺しはなく、天皇自身も九州へ遠征する']]],
+[11,5,'az',10,'倭建命の東征','伊勢、尾張、相模、走水、甲斐','倭建命、倭比売命、弟橘比売命、美夜受比売','休む間もなく東へ送られ、父は私に死ねと思うのかと叔母に嘆く。草薙の剣で野火を払い、海神を鎮めるため妃が身を投げる。',[[NS,'d','書紀の日本武尊は自ら進んで東へ向かう'],[FD,'l','常陸国風土記は「倭武天皇」として巡行を語る']]],
+[11,5,'kn',10,'倭建命の最期','伊吹山、能煩野','倭建命','剣を置いたまま伊吹山の神に向かい、病に倒れる。大和を恋う歌を詠んで能煩野で死に、魂は白鳥になって飛び去る。',[[NS,'d','書紀では景行天皇が昼も夜も泣き悲しみ、のちに東国を巡る。古事記に父の弔いはない']]],
+[11,5,'kn',8,'成務天皇','近江の志賀','成務天皇、建内宿禰','建内宿禰を大臣とし、国造と国の境を定める。記事はごく短い。',[[NS,'p','ほぼ同じ内容']]],
+[12,5,'kr',11,'神功皇后の神がかりと新羅遠征','筑紫の香椎宮、新羅','仲哀天皇、神功皇后、建内宿禰','皇后に神が降り、西の国を与えると告げる。信じなかった仲哀天皇は急死。皇后は身ごもったまま海を渡り、新羅を従わせる。',[[NS,'p','書紀は皇后に独立の巻を立て、魏志を引いて年代を合わせる']]],
+[12,5,'kn',11,'応神天皇の誕生と忍熊王の反乱','筑紫の宇美、山城、近江、敦賀','神功皇后、品陀和気命(応神)、忍熊王','筑紫で皇子を生んで大和へ戻ると、異母兄たちが待ち伏せる。計略で破り、琵琶湖に追いつめる。皇子は敦賀の神と名を交換する。',[[NS,'p','ほぼ同じ筋'],[MY,'q','出産を遅らせた石を山上憶良が歌に詠む']]],
+[13,5,'ym',11,'三人の皇子と渡来の人々','大和の軽島の明宮','応神天皇、大山守命、大雀命、宇遅能和紀郎子、和邇吉師','三人の皇子に役目を分け、末子を後継ぎにする。百済から学者が論語と千字文をもたらし、機織りや酒造りの技も伝わる。',[[NS,'p','書紀では王仁。千字文は年代が合わないことで知られる']]],
+[13,5,'kn',11,'大山守の反乱と皇位の譲り合い','宇治川','大山守命、宇遅能和紀郎子、大雀命','兄の大山守が後継ぎを襲うが、渡し守に化けた弟に川へ落とされる。残った二人は位を譲り合い、弟が早く亡くなって大雀が仁徳天皇になる。',[[NS,'d','書紀では弟が兄に位を譲るため自殺する']]],
+[13,5,'kr',11,'天之日矛と春山・秋山の兄弟','新羅、難波、但馬','天之日矛、阿加流比売、春山之霞壮夫','新羅の王子が、逃げた妻を追って来日し但馬に住む。その子孫の系譜と、母の助けで弟が姫を得る兄弟の賭けの話が続く。',[[NS,'d','書紀では垂仁天皇の時代の来日'],[FD,'l','播磨国風土記では土地の神と国を争う']]],
+[14,6,'nn',12,'聖帝の世','難波の高津宮','仁徳天皇','高い山から国を見て、かまどの煙が立たないのに気づき、三年間税を免じる。宮殿が雨漏りしても直さなかった。堤や堀も築く。',[[NS,'p','ほぼ同じ筋']]],
+[14,6,'nn',12,'皇后石之日売の嫉妬','難波、吉備、山城の筒木','仁徳天皇、石之日売命、黒日売、八田若郎女','嫉妬深い皇后を恐れて妃は故郷へ逃げ帰る。皇后の留守に別の姫を迎えると、皇后は怒って山城にこもる。天皇は歌を贈って迎えに行く。',[[NS,'p','書紀では皇后は戻らず山城で亡くなる'],[MY,'q','巻二の冒頭に磐姫皇后の歌を載せる']]],
+[14,6,'ym',12,'速総別王と女鳥王','倉椅山、宇陀','速総別王、女鳥王、仁徳天皇','天皇の求婚の使いに立った弟が、当の姫と結ばれる。姫は夫に位を奪えとそそのかす歌を詠み、二人は追われて殺される。',[[NS,'p','ほぼ同じ筋']]],
+[15,6,'nn',13,'墨江中王の反乱','難波宮、石上神宮','履中天皇、墨江中王、水歯別命(反正)','宴で酔って眠る履中天皇の宮に弟が火を放つ。大和へ逃げた天皇は、もう一人の弟に反乱者を討たせる。その弟が次の反正天皇。',[[NS,'p','ほぼ同じ筋']]],
+[15,6,'ym',13,'氏姓を正す盟神探湯','大和の甘樫の丘','允恭天皇','病のため即位をためらうが、新羅から来た医師の薬で治る。熱湯に手を入れさせる神判で、乱れた氏と姓を正す。',[[NS,'p','ほぼ同じ筋']]],
+[15,6,'st',13,'軽太子と軽大郎女','大和、伊予の湯','木梨之軽太子、軽大郎女(衣通王)、穴穂御子','皇太子が同母の妹と恋に落ち、人心が離れる。弟に捕らえられて伊予へ流され、追ってきた妹と歌を交わして共に死ぬ。歌が物語を運ぶ段。',[[NS,'d','書紀では妹が伊予へ流され、太子は後に自害'],[MY,'q','巻二が「古事記に曰く」として衣通王の歌を引く']]],
+[15,6,'ym',13,'目弱王の変','大和の石上、葛城、近江','安康天皇、目弱王、大長谷王子(雄略)、市辺之忍歯王','安康天皇は無実の叔父を殺してその妻を皇后にする。七歳の連れ子が真相を知り、天皇を刺す。大長谷王子は兄たちもいとこも殺して位につく。',[[NS,'p','ほぼ同じ筋']]],
+[16,6,'ym',14,'雄略天皇の求婚','長谷の朝倉宮、河内、吉野','雄略天皇、若日下部王、引田部赤猪子','皇后となる姫を訪ねる話、宮に召すと約束されたまま八十年待った娘の話、吉野の乙女の話。荒々しい王の、恋の場面が並ぶ。',[[NS,'o','赤猪子の話は書紀にない'],[GS,'g','宋書の倭王武、稲荷山古墳の鉄剣の「ワカタケル大王」にあたるとされる']]],
+[16,6,'ym',14,'葛城の一言主神と三重の采女','葛城山、長谷','雄略天皇、一言主大神、三重の采女','葛城山で自分と同じ姿の行列に出会い、神と知って拝礼する。宴で杯に葉を落とした采女は、とっさの歌で死を免れる。',[[NS,'d','書紀では天皇と神が対等に狩りを楽しむ。采女の話は古事記だけ']]],
+[17,7,'hr',15,'二人の王子の発見','播磨の志自牟の家','意祁王・袁祁王、山部連小楯、志毘臣','父を雄略に殺され、身分を隠して馬飼いをしていた兄弟が、宴の舞で名乗りを上げる。清寧天皇に子がなく、二人が都へ迎えられる。',[[NS,'p','ほぼ同じ筋'],[FD,'l','播磨国風土記にも志深の里の伝えがある']]],
+[17,7,'ym',15,'顕宗天皇と仁賢天皇','近つ飛鳥宮、石上','顕宗天皇(袁祁)、仁賢天皇(意祁)、置目老媼','位を譲り合って弟が先に即位。父の遺骨の場所を教えた老女に報いる。雄略の陵を壊そうとするが、兄は土を少し掘るだけにとどめる。',[[NS,'p','ほぼ同じ筋']]],
+[17,7,'ym',8,'武烈天皇から推古天皇まで','大和の各宮','第25代〜第33代天皇、継体天皇','宮と后と子と陵だけを記す。継体天皇は応神天皇の五世の孫として近江から迎えられる。物語はなく、推古天皇で筆を置く。',[[NS,'x','書紀は磐井の乱、仏教伝来、聖徳太子などを詳しく記す'],[TK,'s','帝紀にあたる系譜記事だけが残る']]]
+].map((a,i)=>({n:i+1,ch:a[0],vol:VOL[CH[a[0]][0]],era:ERA[a[1]],place:PL[a[2]],lead:LEAD[+a[3]],t:a[4],pd:a[5],cast:a[6],sum:a[7],refs:a[8].map(r=>({book:r[0],rtype:RT[r[1]],note:r[2]}))}));
+const VORD=['上巻','中巻','下巻'];
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let F=null;
+const LBL={vol:'巻',era:'時代',place:'舞台',lead:'主役',rtype:'他書との関係',book:'書物',ch:'章'};
+function match(e){if(!F)return true;if(F.k==='rtype'||F.k==='book')return e.refs.some(r=>r[F.k]===F.v);return e[F.k]===F.v}
+function setF(k,v,scroll){F=(F&&F.k===k&&F.v===v)?null:{k,v};draw();if(scroll&&F)$('#list').scrollIntoView({behavior:'smooth'})}
+
+// 三巻
+$('#vols').innerHTML=VORD.map(v=>{const d={'上巻':'神々の物語。天地のはじまりから、天孫が地上に降りて神武天皇の父が生まれるまで。','中巻':'神と人のあいだ。神武天皇の東征から、倭建命、神功皇后をへて応神天皇まで。神のお告げや英雄の遠征で国が広がる。','下巻':'人の物語。仁徳天皇から推古天皇まで。恋、嫉妬、兄弟の争いなど宮廷の人間劇が中心で、終盤は系譜だけになる。'}[v];
+return `<div class="vol" style="--c:${VC[v]}"><h3>${v}</h3><div>${d}</div><ol>${CH.map((c,i)=>VOL[c[0]]===v?`<li><a href="${B+c[2]}">${c[1]}</a></li>`:'').join('')}</ol></div>`}).join('');
+
+// サンキー
+function sankey(el,cols,rows,H){
+const W=1000,top=26,nw=11,pad=7,n=cols.length,X=i=>4+i*(W-8-nw)/(n-1);
+const cnt=cols.map(c=>{const m=new Map(c.order.map(o=>[o,0]));rows.forEach(r=>m.set(r[c.k],(m.get(r[c.k])||0)+1));return [...m].filter(x=>x[1]>0)});
+const k=Math.min(...cnt.map(c=>(H-top-pad*(c.length-1))/rows.length));
+const pos=cnt.map(c=>{let y=top;const m=new Map();c.forEach(([name,v],idx)=>{m.set(name,{y,h:v*k,v,idx,o:0,in:0});y+=v*k+pad});return m});
+let s=`<svg viewBox="0 0 ${W} ${H+6}" role="img" aria-label="${cols.map(c=>c.title).join('から')}への流れ">`;
+for(let i=0;i<n-1;i++){const a=cols[i].k,b=cols[i+1].k,g=new Map();
+rows.forEach(r=>{const key=r[a]+'|'+r[b]+'|'+r.vol;g.set(key,(g.get(key)||0)+1)});
+const L=[...g].map(([key,v])=>{const [x,y,vol]=key.split('|');return {a:pos[i].get(x),b:pos[i+1].get(y),x,y,vol,v}});
+const vi=l=>VORD.indexOf(l.vol);
+[...L].sort((p,q)=>p.a.idx-q.a.idx||p.b.idx-q.b.idx||vi(p)-vi(q)).forEach(l=>{l.sy=l.a.y+l.a.o;l.a.o+=l.v*k});
+[...L].sort((p,q)=>p.b.idx-q.b.idx||p.a.idx-q.a.idx||vi(p)-vi(q)).forEach(l=>{l.ty=l.b.y+l.b.in;l.b.in+=l.v*k});
+const x0=X(i)+nw,x1=X(i+1),mx=(x0+x1)/2;
+L.forEach(l=>{const h=l.v*k;s+=`<path class="lk" data-a="${i}|${esc(l.x)}" data-b="${i+1}|${esc(l.y)}" fill="${VC[l.vol]}" d="M${x0},${l.sy}C${mx},${l.sy} ${mx},${l.ty} ${x1},${l.ty}L${x1},${l.ty+h}C${mx},${l.ty+h} ${mx},${l.sy+h} ${x0},${l.sy+h}Z"><title>${esc(l.x)} → ${esc(l.y)}(${l.vol})${l.v}</title></path>`})}
+cols.forEach((c,i)=>{const last=i===n-1;s+=`<text class="ct" x="${last?X(i)+nw:X(i)}" y="14" text-anchor="${last?'end':'start'}">${c.title}</text>`;
+pos[i].forEach((p,name)=>{s+=`<g class="nd" tabindex="0" role="button" data-k="${c.k}" data-v="${esc(name)}" data-id="${i}|${esc(name)}"><rect x="${X(i)}" y="${p.y}" width="${nw}" height="${Math.max(p.h,2)}"/><text x="${last?X(i)-6:X(i)+nw+6}" y="${p.y+p.h/2+4}" text-anchor="${last?'end':'start'}">${esc(name)} ${p.v}</text></g>`})});
+el.innerHTML=s+'</svg>';
+el.querySelectorAll('.nd').forEach(g=>{const id=g.dataset.id;
+const on=f=>{el.classList.toggle('hov',f);el.querySelectorAll('.lk').forEach(p=>p.classList.toggle('on',f&&(p.dataset.a===id||p.dataset.b===id)))};
+g.onmouseenter=()=>on(true);g.onmouseleave=()=>on(false);g.onfocus=()=>on(true);g.onblur=()=>on(false);
+const go=()=>setF(g.dataset.k,g.dataset.v,true);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}})}
+sankey($('#sk1'),[{k:'vol',title:'巻',order:VORD},{k:'era',title:'時代',order:ERA},{k:'place',title:'舞台',order:PORD},{k:'lead',title:'主役',order:LEAD}],E,640);
+const R=E.flatMap(e=>e.refs.map(r=>({vol:e.vol,rtype:r.rtype,book:r.book})));
+sankey($('#sk2'),[{k:'vol',title:'古事記の巻',order:VORD},{k:'rtype',title:'関係',order:RORD},{k:'book',title:'書物',order:BORD}],R,440);
+
+// 舞台
+const pc=p=>E.filter(e=>e.place===p).length;
+const chips=(id,keys)=>$(id).innerHTML=keys.map(k=>`<button type="button" class="chip" data-k="place" data-v="${PL[k]}">${PL[k]}<b>${pc(PL[k])}</b></button>`).join('');
+chips('#w1',['ta']);chips('#w2',['so','iz','hy','st','km','ym','kn','az','nn','hr']);chips('#w3',['ik','kr']);
+
+// 系譜
+const SP=[['伊邪那岐命','禊で三貴子を生む',1],['天照大御神','高天原の主',1],['天忍穂耳命','誓約で生まれた子',1],['邇邇芸命','天孫。高千穂に降臨',1],['火遠理命','山幸彦。海神の娘と結婚',1],['鵜葺草葺不合命','玉依毘売と結婚',1],['神武天皇','初代。大和で即位',2],['(八代)','綏靖〜開化',2],['崇神天皇','第10代',2],['垂仁天皇','第11代',2],['景行天皇','第12代',2],['倭建命','即位せず。仲哀の父',2],['仲哀天皇','第14代。后は神功皇后',2],['応神天皇','第15代',2],['仁徳天皇','第16代。子が履中・反正・允恭',3],['允恭天皇','第19代。子が安康・雄略',3],['雄略天皇','第21代。子が清寧',3],['顕宗・仁賢','履中の孫。播磨で発見',3],['継体天皇','第26代。応神の五世孫',3],['欽明天皇','第29代。子が敏達〜推古',3],['推古天皇','第33代。ここで終わる',3]];
+$('#spine').innerHTML=SP.map((s,i)=>`<div class="sp${i===SP.length-1?' end':''}" style="--c:var(--v${s[2]})">${s[0]}<small>${s[1]}</small></div>`).join('');
+const EM='神武,綏靖,安寧,懿徳,孝昭,孝安,孝霊,孝元,開化,崇神,垂仁,景行,成務,仲哀,応神,仁徳,履中,反正,允恭,安康,雄略,清寧,顕宗,仁賢,武烈,継体,安閑,宣化,欽明,敏達,用明,崇峻,推古'.split(','),ST=[1,10,11,12,14,15,16,17,19,20,21,22,23];
+$('#emps').innerHTML=EM.map((m,i)=>`<div class="emp${ST.includes(i+1)?' st':''}" style="--c:var(--v${i<15?2:3})"><span>${i+1}</span>${m}</div>`).join('');
+
+// 段ごとの案内
+function draw(){
+const L=E.filter(match);
+$('#fmsg').textContent=F?`${LBL[F.k]}「${F.v}」の${L.length}段を表示中`:`全${E.length}段。上の図や下のタグを押すと絞り込めます`;
+$('#fclr').hidden=!F;
+const tg=(k,v)=>`<button type="button" data-k="${k}" data-v="${esc(v)}">${esc(v)}</button>`;
+$('#eps').innerHTML=L.map(e=>`<article class="ep" style="--c:${VC[e.vol]}"><h3><span>${e.vol} ${String(e.n).padStart(2,'0')}</span>${esc(e.t)}</h3>
+<div class="tags">${tg('era',e.era)}${tg('place',e.place)}${tg('lead',e.lead)}</div>
+<p>${esc(e.sum)}</p>
+<dl><div><dt>場所 </dt><dd>${esc(e.pd)}</dd></div><div><dt>登場 </dt><dd>${esc(e.cast)}</dd></div>${e.refs.map(r=>`<div><dt>${r.book}(${r.rtype}) </dt><dd>${esc(r.note)}</dd></div>`).join('')}</dl>
+<a class="go" href="${B+CH[e.ch][2]}">現代語訳「${CH[e.ch][1]}」を読む</a></article>`).join('');
+document.querySelectorAll('.nd,.chip').forEach(x=>x.classList.toggle('sel',!!F&&x.dataset.k===F.k&&x.dataset.v===F.v))}
+document.addEventListener('click',e=>{const b=e.target.closest('.chip,.tags button');if(b)setF(b.dataset.k,b.dataset.v,b.classList.contains('chip'))});
+$('#fclr').onclick=()=>{F=null;draw()};
+draw();
+</script>
+</body>
+</html>
